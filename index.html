@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manvarg</title>
-    <meta name="description" content="Manvarg – musik av Ulf Holmström. Lyssna på Spotify och YouTube Music. Kontakt: uffe.holmstrom@gmail.com">
+    <meta name="description" content="Manvarg – musik av Ulf Holmström på Spotify och YouTube Music, samt spel och demos för Commodore 64. Kontakt: uffe.holmstrom@gmail.com">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
     <link rel="canonical" href="https://manvarg.se/">
     <meta property="og:title" content="Manvarg">
-    <meta property="og:description" content="Lyssna på Manvarg på Spotify och YouTube Music. Kontakt: uffe.holmstrom@gmail.com">
+    <meta property="og:description" content="Musik på Spotify och YouTube Music, samt spel och demos för Commodore 64.">
     <meta property="og:url" content="https://manvarg.se/">
     <meta property="og:image" content="https://manvarg.se/assets/images/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,10 +37,20 @@
             padding: 48px 16px 40px;
             text-align: center;
         }
-        main { width: 100%; max-width: 680px; display: flex; flex-direction: column; align-items: center; gap: 36px; }
+        main { width: 100%; max-width: 1040px; display: flex; flex-direction: column; align-items: center; gap: 40px; }
         .logo { width: min(460px, 86vw); height: auto; display: block; }
         h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
         .lead { font-size: 1.1rem; color: var(--muted); max-width: 46ch; }
+        .cols { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+        .col { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+        .col h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+        .c64 { flex: 1; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #2c2470; color: #fff; text-decoration: none; transition: transform .12s ease; }
+        .c64:hover { transform: translateY(-2px); }
+        .c64:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+        .c64 img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; image-rendering: pixelated; }
+        .c64 .cap { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 22px 20px; }
+        .c64 .go { padding: 12px 24px; border-radius: 999px; background: #fff; color: #2c2470; font-weight: 600; }
+        @media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: 48px; } }
         .links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
         .btn {
             display: inline-flex; align-items: center; gap: 10px;
@@ -54,7 +64,8 @@
         .btn-spotify { background: var(--spotify); }
         .btn-youtube { background: var(--youtube); }
         .player { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-        .player iframe { display: block; width: 100%; height: 352px; border: 0; }
+        .player { flex: 1; display: flex; }
+        .player iframe { display: block; width: 100%; min-height: 352px; border: 0; }
         .contact {
             width: 100%; padding: 28px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
         }
@@ -70,13 +81,16 @@
         .mail-icon svg { width: 22px; height: 22px; fill: currentColor; }
         .mail-icon:hover { color: var(--spotify); }
         .mail-icon:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
-        @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { .btn, .c64 { transition: none; } .btn:hover, .c64:hover { transform: none; } }
     </style>
 </head>
 <body>
     <main>
         <img class="logo" src="assets/images/logo.png" alt="Manvarg – Music Without Boundaries">
 
+        <div class="cols">
+        <section class="col" aria-labelledby="music">
+        <h2 id="music">Music</h2>
         <div class="links">
             <a class="btn btn-spotify" href="https://open.spotify.com/artist/1tDrz9RD0NeK2ni1LSZtBg" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.5 17.32a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34.35.22.46.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.54-1.8c4.36-1.32 9.78-.68 13.49 1.6.44.27.58.85.31 1.29zm.13-3.4C15.25 8.35 8.9 8.14 5.2 9.26a1.13 1.13 0 1 1-.65-2.16c4.25-1.29 11.3-1.04 15.76 1.61a1.13 1.13 0 0 1-1.21 1.94z"/></svg>
@@ -90,6 +104,19 @@
 
         <div class="player">
             <iframe title="Manvarg på Spotify" src="https://open.spotify.com/embed/artist/1tDrz9RD0NeK2ni1LSZtBg?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </div>
+        </section>
+
+        <section class="col" aria-labelledby="c64">
+        <h2 id="c64">C64</h2>
+        <a class="c64" href="c64/">
+            <img src="c64/img/crank-it.png" width="960" height="600" alt="Crank It Like You Stole It! title screen on the Commodore 64">
+            <span class="cap">
+                <span>Games and demos for the Commodore 64, written in 6502 assembler.</span>
+                <span class="go">Games &amp; demos</span>
+            </span>
+        </a>
+        </section>
         </div>
 
         <section class="contact" id="kontakt">
