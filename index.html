@@ -44,10 +44,10 @@
         .cols { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
         .col { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
         .col h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-        .c64 { flex: 1; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #2c2470; color: #fff; text-decoration: none; transition: transform .12s ease; }
+        .c64 { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #2c2470; color: #fff; text-decoration: none; transition: transform .12s ease; }
         .c64:hover { transform: translateY(-2px); }
         .c64:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
-        .c64 img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; image-rendering: pixelated; }
+        .c64 img { display: block; width: 100%; height: auto; background: #fff; }
         .c64 .cap { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 22px 20px; }
         .c64 .go { padding: 12px 24px; border-radius: 999px; background: #fff; color: #2c2470; font-weight: 600; }
         @media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: 48px; } }
@@ -110,7 +110,7 @@
         <section class="col" aria-labelledby="c64">
         <h2 id="c64">C64</h2>
         <a class="c64" href="c64/">
-            <img src="c64/img/crank-it.png" width="960" height="600" alt="Crank It Like You Stole It! title screen on the Commodore 64">
+            <img src="c64/img/c64-machine.jpg" width="1280" height="853" alt="A Commodore 64 with monitor and joystick">
             <span class="cap">
                 <span>Games and demos for the Commodore 64, written in 6502 assembler.</span>
                 <span class="go">Games &amp; demos</span>
