@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo’s Quest – C64 – Manvarg</title>
+    <meta name="description" content="A new platform game for the Commodore 64, starring a black French bulldog. Out 1 January 2027 at 00:01, free to download.">
+    <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
+    <link rel="canonical" href="https://manvarg.se/c64/amigos-quest/">
+    <meta property="og:title" content="Amigo’s Quest – C64 – Manvarg">
+    <meta property="og:description" content="A new platform game for the Commodore 64, starring a black French bulldog. Out 1 January 2027 at 00:01, free to download.">
+    <meta property="og:url" content="https://manvarg.se/c64/amigos-quest/">
+    <meta property="og:image" content="https://manvarg.se/c64/img/amigos-quest.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #2c2470; --panel: #1d1750; --fg: #ffffff; --soft: #c9c4f5; --cyan: #8fe3dc; --yellow: #eef08a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; }
+        body { font-family: 'Work Sans', system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+        a { color: var(--cyan); }
+        a:focus-visible, video:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+        h1, h2, .name { font-family: 'Silkscreen', 'Courier New', monospace; font-weight: 400; line-height: 1.25; text-wrap: balance; }
+        h2 { font-size: 1.4rem; color: var(--yellow); margin: 48px 0 16px; }
+        p, ol { max-width: 62ch; }
+        img, video { display: block; width: 100%; height: auto; }
+        .px { aspect-ratio: 8 / 5; image-rendering: pixelated; background: #000; }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 48px; }
+        .top { background: #fff; color: #2c2470; padding: 24px 16px 32px; }
+        .top a { color: #2c2470; }
+        .top a:focus-visible { outline-color: #2c2470; }
+        .top .in { max-width: 1008px; margin: 0 auto; }
+        ol { padding-left: 1.3em; display: grid; gap: 8px; }
+        code { font-family: 'Courier New', monospace; font-weight: 700; color: var(--yellow); }
+        footer { margin-top: 64px; color: var(--soft); font-size: .9rem; }
+        .top { padding: 20px 16px; }
+        .top .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+        .top .logo { width: 210px; }
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); margin: 36px 0 20px; }
+        .hero { display: grid; grid-template-columns: 1.35fr 1fr; background: var(--panel); }
+        .hero .body { padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+        .dls { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
+        .dl { padding: 10px 18px; background: var(--yellow); color: var(--panel); text-decoration: none; font-weight: 600; }
+        .dl:hover { background: #fff; }
+        .soon { font-weight: 600; font-size: 1.15rem; color: var(--yellow); }
+        .films { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+        .films video { aspect-ratio: 1318 / 928; background: #000; }
+        .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+        .film { max-width: 720px; }
+        figcaption { color: var(--soft); font-size: .95rem; padding-top: 8px; }
+        table { border-collapse: collapse; width: 100%; max-width: 720px; }
+        th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid #544b9e; vertical-align: top; font-weight: 400; }
+        thead th { color: var(--soft); }
+        tbody th { font-weight: 600; }
+        @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero .body { padding: 20px; } .shots, .films { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <div class="in">
+            <a href="../">All C64 games and demos</a>
+            <a href="../"><img class="logo" src="../img/logo.svg" width="700" height="170" alt="Manvarg C64"></a>
+        </div>
+    </header>
+    <div class="wrap">
+        <main>
+            <h1>Amigo’s Quest</h1>
+            <div class="hero">
+                <img class="px" src="../img/amigos-quest.png" width="960" height="600" alt="Title screen: Amigo’s Quest, with a black French bulldog in a kitchen full of mice">
+                <div class="body">
+                    <p class="soon">Out 1 January 2027 at 00:01 CET</p>
+                    <p>Amigo is a black French bulldog with a house to look after. Mice, rats and other uninvited guests have moved in, and somebody has to bark at them.</p>
+                    <p>29 levels, from the kitchen shelves to the bottom of the hot tub and up a giant birch, with hidden bonus rooms on the way.</p>
+                    <p>Free to download, right here on this page.</p>
+                </div>
+            </div>
+
+            <h2>See it</h2>
+            <div class="films">
+                <figure><video controls preload="none" playsinline poster="../img/amigo-kitchen.png" src="../video/amigo-kitchen.mp4"></video><figcaption>Level 1, the kitchen.</figcaption></figure>
+                <figure><video controls preload="none" playsinline poster="../img/amigo-hottub.png" src="../video/amigo-hottub.mp4"></video><figcaption>Level 6, the hot tub. Press fire to swim.</figcaption></figure>
+                <figure><video controls preload="none" playsinline poster="../img/amigo-deer.png" src="../video/amigo-deer.mp4"></video><figcaption>Level 12, night in the back garden.</figcaption></figure>
+                <figure><video controls preload="none" playsinline poster="../img/amigo-laundry.png" src="../video/amigo-laundry.mp4"></video><figcaption>Level 15, the laundry room.</figcaption></figure>
+                <figure><video controls preload="none" playsinline poster="../img/amigo-robot.png" src="../video/amigo-robot.mp4"></video><figcaption>Level 23, the robot vacuum cleaner.</figcaption></figure>
+                <figure><video controls preload="none" playsinline poster="../img/amigo-birch.png" src="../video/amigo-birch.mp4"></video><figcaption>Level 25, the giant birch.</figcaption></figure>
+            </div>
+
+            <h2>Controls</h2>
+            <table>
+                <thead><tr><td></td><th scope="col">Joystick, port 2</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Run</th><td>Left and right</td></tr>
+                    <tr><th scope="row">Jump</th><td>Up. Hold it to jump higher</td></tr>
+                    <tr><th scope="row">Drop down from a shelf</th><td>Down</td></tr>
+                    <tr><th scope="row">Bark</th><td>Fire</td></tr>
+                    <tr><th scope="row">Fart</th><td>Down and fire. Nobody likes that</td></tr>
+                </tbody>
+            </table>
+
+            <h2>What you need</h2>
+            <p>A Commodore 64 or C64 Ultimate with PAL video, or an emulator set to PAL, and a joystick. The whole game fits on one disk side.</p>
+        </main>
+        <footer>© 2026 Ulf Holmström · Manvarg · <a href="mailto:uffe.holmstrom@gmail.com">uffe.holmstrom@gmail.com</a></footer>
+    </div>
+</body>
+</html>
