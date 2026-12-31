@@ -270,11 +270,13 @@ const rooms=[
  ['birch','The giant birch','Level 25. Straight up.'],
  ['fridge','The refrigerator','Level 26. Something in here is past its date.'],
  ['gameover','Game over','It happens. The music is Danse macabre by Saint-Saëns.']];
-$('#rooms').innerHTML=rooms.map(([f,n,t])=>`<figure><button type="button" aria-pressed="false" aria-label="${n}: play with sound"><video muted loop playsinline preload="none" poster="${f}.webp"><source src="https://vevhuset.se/amigo/${f}.mp4" type="video/mp4"><source src="https://vevhuset.se/amigo/${f}.webm" type="video/webm"></video><span>Sound off</span></button><figcaption><strong>${n}</strong>${t}</figcaption></figure>`).join('');
+const localClips=new Set(['kitchen','hottub','deer','laundry','robot','birch','gameover']);
+const clip=f=>localClips.has(f)?'/c64/video/amigo-'+f+'.mp4':'https://vevhuset.se/amigo/'+f+'.mp4';
+$('#rooms').innerHTML=rooms.map(([f,n,t])=>`<figure><button type="button" aria-pressed="false" aria-label="${n}: play with sound"><video muted loop playsinline preload="none" poster="${f}.webp"><source src="${clip(f)}" type="video/mp4"><source src="https://vevhuset.se/amigo/${f}.webm" type="video/webm"></video><span>Sound off</span></button><figcaption><strong>${n}</strong>${t}</figcaption></figure>`).join('');
 const btns=[...document.querySelectorAll('.rooms button')];
-const set=(b,on)=>{b.firstChild.muted=!on;b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Sound on':calm&&b.firstChild.paused?'Play':'Sound off'};
+const set=(b,on)=>{b.firstChild.muted=!on;b.setAttribute('aria-pressed',on);b.lastChild.textContent=b.dataset.unavailable?'Watch on Vevhuset':on?'Sound on':calm&&b.firstChild.paused?'Play':'Sound off'};
 const play=v=>{const p=v.play();if(p)p.catch(()=>{})};
-btns.forEach(b=>{set(b,false);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';btns.forEach(o=>o!==b&&set(o,false));if(on)play(b.firstChild);else if(calm)b.firstChild.pause();set(b,on)}});
+btns.forEach(b=>{set(b,false);b.firstChild.addEventListener('error',()=>{b.dataset.unavailable='1';set(b,false)});b.onclick=()=>{if(b.dataset.unavailable){location.href='https://vevhuset.se/amigo#house';return}const on=b.getAttribute('aria-pressed')!=='true';btns.forEach(o=>o!==b&&set(o,false));if(on)play(b.firstChild);else if(calm)b.firstChild.pause();set(b,on)}});
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!calm)play(v)}else{v.pause();set(v.parentNode,false)}}),{threshold:.35});
 btns.forEach(b=>seen.observe(b.firstChild));
 
