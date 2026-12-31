@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <script>var h = location.hash.slice(1); if (['amigos-quest','crank-it','ford-model-t','god-jul-2027','gubben-noak'].indexOf(h) >= 0) location.replace(h + '/');</script>
+    <script>var h = location.hash.slice(1); if (h === 'amigos-quest') location.replace('/amigo/'); else if (['crank-it','ford-model-t','god-jul-2027','gubben-noak'].indexOf(h) >= 0) location.replace(h + '/');</script>
     <style>
         :root { --bg: #2c2470; --panel: #1d1750; --fg: #ffffff; --soft: #c9c4f5; --cyan: #8fe3dc; --yellow: #eef08a; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,7 +65,7 @@
     <div class="wrap">
         <main>
             <ul class="icons">
-                <li><a href="amigos-quest/"><img src="img/icon-amigos-quest.png" width="128" height="128" alt=""><span class="name">Amigo’s Quest</span> <span class="kind">Game</span></a></li>
+                <li><a href="/amigo/"><img src="img/icon-amigos-quest.png" width="128" height="128" alt=""><span class="name">Amigo’s Quest</span> <span class="kind">Game</span></a></li>
                 <li><a href="crank-it/"><img src="img/icon-crank-it.png" width="128" height="128" alt=""><span class="name">Crank It Like You Stole It!</span> <span class="kind">Game</span></a></li>
                 <li><a href="ford-model-t/"><img src="img/icon-ford-model-t.png" width="128" height="128" alt=""><span class="name">Ford Model T</span> <span class="kind">Demo</span></a></li>
                 <li><a href="god-jul-2027/"><img src="img/icon-god-jul-2027.png" width="128" height="128" alt=""><span class="name">God Jul 2027</span> <span class="kind">Demo</span></a></li>

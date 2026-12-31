@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/amigo/">
+<title>Amigo's Quest, a new Commodore 64 game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a2be0">
+<meta name="description" content="A new platform game for the Commodore 64 about a real French bulldog named Amigo. 29 levels from our own house in Sweden. Free to download.">
+<link rel="canonical" href="https://manvarg.se/amigo/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manvarg.se/amigo/">
+<meta property="og:title" content="Amigo's Quest, a new Commodore 64 game">
+<meta property="og:description" content="Amigo is a real French bulldog. Now he has his own Commodore 64 game: 29 levels from our house in Sweden. Free to download.">
+<meta property="og:image" content="https://manvarg.se/amigo/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Half photo, half Commodore 64 pixels: Amigo, a black French bulldog with a white chest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="familjen.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jersey;src:url(jersey10.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Familjen;src:url(familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--purple:#8a2be0;--yellow:#edf171;--rust:#8e5029;--bark:#2a1505;--blue:#2e2c9b;--light:#706deb;--pink:#c46c71}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{background:#000;color:#fff;font:400 18px/1.55 Familjen,system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+h2,h3,.big{font-family:Jersey,ui-monospace,monospace;font-weight:400;line-height:.82;text-wrap:balance}
+h2{font-size:clamp(46px,5.4vw,78px)}
+h3{font-size:30px}
+p{max-width:62ch;text-wrap:pretty}
+p+p{margin-top:1em}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px,env(safe-area-inset-right,0px)) clamp(56px,8vw,120px) max(5vw,18px,env(safe-area-inset-left,0px))}
+.in{max-width:1240px;margin:auto}
+.px{image-rendering:pixelated}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:8px 24px;font:400 28px/1 Jersey,monospace;text-decoration:none;color:#000;background:var(--yellow);box-shadow:0 6px 0 #000;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #000}
+.btn:active{transform:translateY(6px);box-shadow:none}
+.btn.alt{background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:center}
+
+/* first screen */
+#top{background:var(--purple);padding-top:18px;padding-bottom:clamp(40px,5vw,72px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:600;font-size:17px;margin-bottom:clamp(18px,3vw,44px)}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(26px,4vw,64px);align-items:center}
+h1{display:grid;gap:10px;justify-items:start}
+h1 img:first-child{width:100%}
+h1 img:last-child{width:77.5%}
+.lead{font-size:clamp(20px,1.9vw,25px);line-height:1.4;margin:26px 0 28px}
+.note{margin-top:26px;font-size:17px}
+.duo{position:relative;aspect-ratio:1218/973;--x:58%;box-shadow:12px 12px 0 #000;overflow:hidden;background:#000}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo img+img{clip-path:inset(0 0 0 var(--x))}
+.duo i{position:absolute;inset:0 auto 0 var(--x);width:6px;margin-left:-3px;background:#fff;pointer-events:none}
+.duo i::after{content:"";position:absolute;left:50%;top:78%;width:54px;height:54px;translate:-50% -50%;background:#fff linear-gradient(#000,#000) 50%/22px 4px no-repeat;box-shadow:0 0 0 4px #000;clip-path:none}
+.duo b{position:absolute;bottom:0;font:400 24px/1 Jersey,monospace;background:#000;padding:9px 12px;pointer-events:none}
+.duo b:first-of-type{left:0}.duo b:last-of-type{right:0}
+.duo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}
+.duo:has(input:focus-visible){outline:4px solid var(--yellow);outline-offset:4px}
+
+/* the house */
+#house{background:#000}
+#house .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(26px,4vw,64px);align-items:end;margin-bottom:40px}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+.rooms figure:first-child{grid-column:span 2;grid-row:span 2}
+.rooms figure:first-child figcaption{font-size:20px}
+.rooms button{all:unset;display:block;width:100%;cursor:pointer;position:relative;aspect-ratio:656/444;overflow:hidden;background:#222}
+.rooms button:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.rooms video{width:109.76%;max-width:none;aspect-ratio:720/506;margin:-2.1% 0 0 -6.1%}
+.rooms span{position:absolute;right:0;bottom:0;background:#000;font:400 17px/1 Jersey,monospace;padding:5px 7px}
+.rooms figure:first-child span{font-size:22px;padding:7px 10px}
+.rooms button[aria-pressed=true] span{background:var(--yellow);color:#000}
+.rooms figcaption{font-size:16px;line-height:1.4;padding-top:12px}
+.rooms figcaption strong{display:block;font:400 28px/1 Jersey,monospace;color:var(--yellow);margin-bottom:5px}
+
+/* the dog */
+#dog{background:var(--bark)}
+.story{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start}
+.story h2{margin-bottom:28px}
+.story p{font-size:20px}
+.story .big{font-size:clamp(38px,4.6vw,62px);line-height:.88;margin:44px 0;color:var(--yellow);max-width:20ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.pair img{width:100%;aspect-ratio:1;object-fit:cover}
+figcaption{font-size:16px}
+.fire img{width:100%}
+.fire figcaption{padding-top:14px;font-size:18px}
+
+/* thank you */
+#thanks{background:var(--light);padding-block:clamp(28px,5vw,72px)}
+.screen{background:var(--blue);padding:clamp(24px,4.5vw,64px);max-width:1240px;margin:auto}
+.boot{font:400 clamp(23px,3vw,40px)/1.15 Jersey,monospace;color:#b9b7ff;margin-bottom:36px}
+.boot div{white-space:pre-wrap}
+.boot .c{text-align:center}
+.cur{display:inline-block;width:.5em;height:.8em;background:#b9b7ff;vertical-align:-.06em;animation:cur 1s steps(2,jump-none) infinite}
+@keyframes cur{from{opacity:1}to{opacity:0}}
+.screen .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px)}
+.screen h2{margin-bottom:24px}
+.links{list-style:none;padding:0;display:grid;gap:0;align-content:start}
+.links a{display:block;padding:16px 0;border-top:3px solid var(--light);text-decoration:none;line-height:1.4}
+.links strong{display:block;font:400 30px/1 Jersey,monospace;color:var(--yellow);margin-bottom:4px}
+.links a:hover strong{text-decoration:underline}
+.small{font-size:15px;color:#d5d4ff;margin-top:28px}
+
+/* get it */
+#get{background:var(--yellow);color:#000}
+#get h2{margin-bottom:26px}
+#get .btn{background:#000;color:#fff;box-shadow:0 6px 0 var(--rust)}
+#get .btn.alt{background:#fff;color:#000}
+#get :focus-visible{outline-color:#000}
+.treat{margin-top:26px;font-size:20px;font-weight:600}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,5vw,72px);margin-top:52px}
+.how h3{margin-bottom:12px;font-size:36px}
+ol{padding-left:1.3em}li+li{margin-top:8px}
+code{font:700 .95em/1.5 ui-monospace,Menlo,Consolas,monospace;background:#000;color:#fff;padding:1px 8px;white-space:nowrap}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px}
+dt{font-weight:700}dd{margin:0}
+footer{background:#000;padding:40px max(5vw,18px) 30px;font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+
+/* Amigo walks along the bottom as you scroll and picks up the bones */
+#walk{position:fixed;inset:auto 0 0;height:46px;background:var(--rust);border-top:4px solid #000;pointer-events:none;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:content-box}
+#walk .t{position:absolute;inset:0 76px 0 8px}
+#dogi{position:absolute;bottom:2px;left:0;width:72px;height:63px;background:url(amigo.png) 0 0/576px 63px;image-rendering:pixelated;will-change:transform}
+#walk svg{position:absolute;bottom:12px;width:32px;height:20px;margin-left:34px}
+#walk svg.got{visibility:hidden}
+
+@media(max-width:860px){
+ .hero,#house .txt,.story,.screen .cols,.how{grid-template-columns:minmax(0,1fr)}
+ h1 img:first-child{width:min(100%,440px)}h1 img:last-child{width:min(77.5%,341px)}
+ .rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .rooms figure:first-child{grid-row:auto}
+ .rooms figcaption{font-size:15px}
+ nav a:not(:first-child){font-size:16px}
+ .duo{box-shadow:6px 6px 0 #000;order:-1}
+}
+@media(max-width:480px){nav{gap:0 18px}nav{gap:0 16px;justify-content:space-between}nav a:first-child{width:100%}nav a:last-child{display:none}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header id="top" class="band">
+ <div class="in">
+  <nav aria-label="On this page"><a href="/">Manvarg</a><a href="/amigo/#house">The levels</a><a href="/amigo/#dog">The real Amigo</a><a href="/amigo/#thanks">Thank you</a><a href="/amigo/#get">Download</a></nav>
+  <div class="hero">
+   <div>
+    <h1><img class="px" src="amigos.png" width="166" height="28" alt="Amigo’s"><img class="px" src="quest.png" width="129" height="31" alt="Quest"></h1>
+    <p class="lead">A new platform game for the Commodore 64. The hero is a real French bulldog, and he has 29 levels of mice, rats and other uninvited guests to bark out of the house.</p>
+    <div class="row"><a class="btn" href="/c64/files/amigos-quest-v1.0.d64" download>Download free (.d64)</a><a class="btn alt" href="/amigo/#house">Watch it play</a></div>
+    <p class="note">Released on New Year’s Eve with the fireworks waiting. That quite possibly makes it the first game of 2027.</p>
+   </div>
+   <div class="duo" id="duo">
+    <img src="real.webp" width="1218" height="973" alt="Photo of Amigo, a black French bulldog with a white chest, looking straight at the camera">
+    <img class="px" src="pixel.webp" width="1218" height="973" alt="Amigo in the same pose, drawn in Commodore 64 pixels">
+    <i></i><b>Amigo</b><b>320 × 200</b>
+    <input type="range" id="mix" min="0" max="100" value="58" step="0.5" aria-label="Slide between the real Amigo and the pixel Amigo">
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="house" class="band">
+ <div class="in">
+  <div class="txt">
+   <h2>You are playing through our house</h2>
+   <p>Every scene comes from our home and from Sweden. The kitchen, the hot tub, the laundry room and the sauna are ours. So are the garage, the shrimp tank, the server rack, the garden full of snow and the food cellar. Somewhere along the way there are four hidden bonus rooms.</p>
+  </div>
+  <div class="rooms" id="rooms"></div>
+ </div>
+</section>
+
+<section id="dog" class="band">
+ <div class="in story">
+  <div>
+   <h2>The real Amigo</h2>
+   <p>Amigo is a French bulldog, and he is my best friend. He lives with us in Sweden, in the house you have just seen. He likes a warm fire, and he will take a paper bag apart if you leave one on the floor.</p>
+   <p>Then he got cancer. It was a mast cell tumour of the highest grade. He had surgery, and the tumour was removed. Today he takes Palladia, a cancer medicine made for dogs, and he is still “healthy”.</p>
+   <p class="big">In the game he has five lives. At home he has one, and we take good care of it.</p>
+   <p>So this game is for him. Bark at a mouse and it is stunned. Eat a meatball and you feel better. If all else fails, press down and fire, and let one go. That part is also taken from real life.</p>
+   <div class="pair">
+    <img src="look.webp" width="800" height="1030" loading="lazy" alt="Amigo sitting on a wooden floor, looking up to the side">
+    <img src="cosy.webp" width="725" height="670" loading="lazy" alt="Amigo in his bed outdoors at night, wearing a checked hoodie">
+   </div>
+  </div>
+  <figure class="fire">
+   <img src="fire.webp" width="775" height="1280" loading="lazy" alt="Amigo from behind in a checked hoodie, sitting in his bed and watching a tall fire">
+   <figcaption>Amigo, my best friend and now a video game hero.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="thanks">
+ <div class="screen">
+  <div class="boot" aria-hidden="true"><div class="c">**** BACK FROM THE DEAD ****</div><div class="c">64K RAM SYSTEM  ONE DOG FREE</div><div>&nbsp;</div><div>READY.</div><div><span class="cur"></span></div></div>
+  <div class="cols">
+   <div>
+    <h2>Thank you, Commodore</h2>
+    <p>Commodore went under in 1994. In 2025 Christian Simpson, better known on YouTube as Peri Fractic, and his team bought the name and brought it back, and there is a brand new Commodore 64 to buy again.</p>
+    <p>Thank you for rising from the dead. Amigo has already run around on our own Commodore 64 Ultimate, and that is a lovely thing to see in this day and age.</p>
+    <p>And a special thank you to Peri Fractic, who set out to do it and then did it.</p>
+   </div>
+   <ul class="links">
+    <li><a href="https://www.youtube.com/@CommodoreOfficial" target="_blank" rel="noopener"><strong>Commodore on YouTube</strong>The official channel</a></li>
+    <li><a href="https://www.youtube.com/@RetroRecipes" target="_blank" rel="noopener"><strong>Retro Recipes x Commodore</strong>Peri Fractic’s own channel</a></li>
+    <li><a href="https://commodore.net/" target="_blank" rel="noopener"><strong>commodore.net</strong>The new machines</a></li>
+   </ul>
+  </div>
+  <p class="small">Amigo’s Quest is an independent game. It is not made, sponsored or endorsed by Commodore.</p>
+ </div>
+</section>
+
+<section id="get" class="band">
+ <div class="in">
+  <h2>Take Amigo home</h2>
+  <div class="row">
+   <a class="btn" href="/c64/files/amigos-quest-v1.0.d64" download>Download v1.0 (.d64)</a>
+   <a class="btn alt" href="https://github.com/Frimurare/amigos-quest" target="_blank" rel="noopener">Source code</a>
+   <a class="btn alt" href="https://github.com/sponsors/Frimurare" target="_blank" rel="noopener">Sponsor us on GitHub</a>
+  </div>
+  <p class="treat">The game is free. If you sponsor it, all the money goes to Amigo, for toys and bones.</p>
+  <div class="how">
+   <div>
+    <h3>Start the game</h3>
+    <ol>
+     <li>Use a Commodore 64, a C64 Ultimate or an emulator, set to PAL.</li>
+     <li>Mount the disk as drive 8 and plug a joystick into port 2.</li>
+     <li>Type <code>LOAD"*",8,1</code> and press return, then <code>RUN</code>.</li>
+     <li>Keep the disk writable, and your five best scores are saved on it.</li>
+    </ol>
+   </div>
+   <div>
+    <h3>Be the dog</h3>
+    <dl>
+     <dt>Left and right</dt><dd>Run</dd>
+     <dt>Up</dt><dd>Jump, higher if you hold it</dd>
+     <dt>Down</dt><dd>Drop down from a shelf</dd>
+     <dt>Fire</dt><dd>Bark, or swim when you are under water</dd>
+     <dt>Down and fire</dt><dd>Fart. Nobody likes that</dd>
+    </dl>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="in"><span>© 2026 Ulf Holmström. Game and music by Manvarg.</span><a href="/c64/">More games at Manvarg</a></div></footer>
+
+<div id="walk" aria-hidden="true"><div class="t"><div id="dogi"></div></div></div>
+
+<script>
+{
+const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rooms=[
+ ['kitchen','The kitchen','Level 1. The mice have moved in, and so has a wasp.'],
+ ['hottub','The hot tub','Level 6. Those fish are surströmming. Barking does not help under water.'],
+ ['deer','The backyard','Level 12. A deer under the apple tree, and a long way up to the bones.'],
+ ['laundry','The laundry room','Level 15. Mind the spider, and the hole in the wall.'],
+ ['sauna','The sauna','Level 16. Please read the sign.'],
+ ['robot','The robot vacuum','Level 23. It has been waiting for you to go to bed.'],
+ ['birch','The giant birch','Level 25. Straight up.'],
+ ['fridge','The refrigerator','Level 26. Something in here is past its date.'],
+ ['gameover','Game over','It happens. The music is Danse macabre by Saint-Saëns.']];
+$('#rooms').innerHTML=rooms.map(([f,n,t])=>`<figure><button type="button" aria-pressed="false" aria-label="${n}: play with sound"><video muted loop playsinline preload="none" poster="${f}.webp"><source src="https://vevhuset.se/amigo/${f}.mp4" type="video/mp4"><source src="https://vevhuset.se/amigo/${f}.webm" type="video/webm"></video><span>Sound off</span></button><figcaption><strong>${n}</strong>${t}</figcaption></figure>`).join('');
+const btns=[...document.querySelectorAll('.rooms button')];
+const set=(b,on)=>{b.firstChild.muted=!on;b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Sound on':calm&&b.firstChild.paused?'Play':'Sound off'};
+const play=v=>{const p=v.play();if(p)p.catch(()=>{})};
+btns.forEach(b=>{set(b,false);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';btns.forEach(o=>o!==b&&set(o,false));if(on)play(b.firstChild);else if(calm)b.firstChild.pause();set(b,on)}});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!calm)play(v)}else{v.pause();set(v.parentNode,false)}}),{threshold:.35});
+btns.forEach(b=>seen.observe(b.firstChild));
+
+const duo=$('#duo'),mix=$('#mix'),show=()=>duo.style.setProperty('--x',mix.value+'%');
+mix.oninput=show;show();
+
+const walk=$('#walk .t'),dog=$('#dogi'),stops=['house','dog','thanks','get'];
+const bone='<path d="M4 2h4v2h2v2h12V4h2V2h4v2h2v4h-2v4h2v4h-2v2h-4v-2h-2v-2H10v2H8v2H4v-2H2v-4h2V8H2V4h2z" fill="#edf171" stroke="#000" stroke-width="2" paint-order="stroke"/>';
+const bones=stops.map(()=>{walk.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 32 20">${bone}</svg>`);return walk.lastChild});
+let last=-1,dir=1,idle,at=[];
+const frame=(n,d=dir)=>{dog.style.backgroundPositionX=-72*n+'px';dog.style.scale=d+' 1'};
+const max=()=>document.documentElement.scrollHeight-innerHeight;
+const measure=()=>{at=stops.map(s=>Math.min(1,($('#'+s).getBoundingClientRect().top+scrollY)/max()));bones.forEach((b,i)=>b.style.left=`calc(${at[i]*100}% - 8px)`);move()};
+const move=()=>{const p=Math.max(0,Math.min(1,scrollY/max()));if(p===last)return;dir=p<last?-1:1;last=p;
+ dog.style.transform=`translateX(${p*walk.clientWidth*dir}px)`;bones.forEach((b,i)=>b.classList.toggle('got',p>=at[i]-.012));
+ if(!calm)frame(1+Math.floor(scrollY/28)%4);else frame(0);
+ clearTimeout(idle);idle=setTimeout(()=>{frame(p>.985?5:0);if(!calm)idle=setTimeout(()=>frame(6),6000)},140)};
+addEventListener('scroll',move,{passive:true});addEventListener('resize',()=>{last=-1;measure()});addEventListener('load',()=>{last=-1;measure()});
+frame(0,1);measure();
+}
+</script>
+</body>
+</html>
