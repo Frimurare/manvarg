@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amigo’s Quest – C64 – Manvarg</title>
-    <meta name="description" content="A new platform game for the Commodore 64, starring a black French bulldog. Out 1 January 2027 at 00:01, free to download.">
+    <meta name="description" content="A new platform game for the Commodore 64, starring a black French bulldog. 29 levels, free disk image.">
     <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
     <link rel="canonical" href="https://manvarg.se/c64/amigos-quest/">
     <meta property="og:title" content="Amigo’s Quest – C64 – Manvarg">
-    <meta property="og:description" content="A new platform game for the Commodore 64, starring a black French bulldog. Out 1 January 2027 at 00:01, free to download.">
+    <meta property="og:description" content="A new platform game for the Commodore 64, starring a black French bulldog. 29 levels, free disk image.">
     <meta property="og:url" content="https://manvarg.se/c64/amigos-quest/">
     <meta property="og:image" content="https://manvarg.se/c64/img/amigos-quest.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -70,10 +70,11 @@
             <div class="hero">
                 <img class="px" src="../img/amigos-quest.png" width="960" height="600" alt="Title screen: Amigo’s Quest, with a black French bulldog in a kitchen full of mice">
                 <div class="body">
-                    <p class="soon">Out 1 January 2027 at 00:01 CET</p>
                     <p>Amigo is a black French bulldog with a house to look after. Mice, rats and other uninvited guests have moved in, and somebody has to bark at them.</p>
                     <p>29 levels, from the kitchen shelves to the bottom of the hot tub and up a giant birch, with hidden bonus rooms on the way.</p>
-                    <p>Free to download, right here on this page.</p>
+                    <p>The five best scores are saved on the disk.</p>
+                    <p>Free to download. The source code is on <a href="https://github.com/Frimurare/amigos-quest">GitHub</a>, and if you like the game you can <a href="https://github.com/sponsors/Frimurare">sponsor us there</a>.</p>
+                    <div class="dls"><a class="dl" href="../files/amigos-quest-v1.0.d64" download>Download v1.0 (.d64)</a></div>
                 </div>
             </div>
 
@@ -85,6 +86,7 @@
                 <figure><video controls preload="none" playsinline poster="../img/amigo-laundry.png" src="../video/amigo-laundry.mp4"></video><figcaption>Level 15, the laundry room.</figcaption></figure>
                 <figure><video controls preload="none" playsinline poster="../img/amigo-robot.png" src="../video/amigo-robot.mp4"></video><figcaption>Level 23, the robot vacuum cleaner.</figcaption></figure>
                 <figure><video controls preload="none" playsinline poster="../img/amigo-birch.png" src="../video/amigo-birch.mp4"></video><figcaption>Level 25, the giant birch.</figcaption></figure>
+                <figure><video controls preload="none" playsinline poster="../img/amigo-gameover.png" src="../video/amigo-gameover.mp4"></video><figcaption>Game over. The music is Saint-Saëns’ Danse macabre.</figcaption></figure>
             </div>
 
             <h2>Controls</h2>
@@ -96,11 +98,17 @@
                     <tr><th scope="row">Drop down from a shelf</th><td>Down</td></tr>
                     <tr><th scope="row">Bark</th><td>Fire</td></tr>
                     <tr><th scope="row">Fart</th><td>Down and fire. Nobody likes that</td></tr>
+                    <tr><th scope="row">How to play</th><td>Space, at the title</td></tr>
+                    <tr><th scope="row">High scores</th><td>H, at the title</td></tr>
                 </tbody>
             </table>
 
-            <h2>What you need</h2>
-            <p>A Commodore 64 or C64 Ultimate with PAL video, or an emulator set to PAL, and a joystick. The whole game fits on one disk side.</p>
+            <h2>How to run it</h2>
+            <ol>
+                <li>Mount the .d64 disk as drive 8.</li>
+                <li>Type <code>LOAD"*",8,1</code> and press return, then type <code>RUN</code>.</li>
+                <li>Use a PAL machine or PAL setting. Keep the disk writable so that your best scores are saved.</li>
+            </ol>
         </main>
         <footer>© 2026 Ulf Holmström · Manvarg · <a href="mailto:uffe.holmstrom@gmail.com">uffe.holmstrom@gmail.com</a></footer>
     </div>
